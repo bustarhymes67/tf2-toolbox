@@ -105,43 +105,41 @@ studies**.
 
 | Clue | Evidence | Multiplier |
 |---|---|---|
-| Start (2%) | No measured TF2 figure. PUBG banned 0.3% of its players in one month [2]; 0.9% of players on a 2011 TF2 server had a VAC ban [1]; casual bots dropped after the 2024 ban wave [9]. | 2% (adjustable, 1–4% is defensible). Low confidence. |
-| Cheater lists | Measured on 7 lists: the official TF2 Bot Detector list and its fork are the same list; roto holds 93% of the official list; most entries were last seen in 2021. No list publishes a false-positive rate [8]. | ×30 for 1 independent list, ×100 for 2, ×200 for 3+. Old entries count less (half the extra every 3 years). |
+| Start (2%) | No measured TF2 figure. 0.9% of players on a 2011 TF2 server had a VAC ban [1]; casual bots dropped after the 2024 ban wave [7]. | 2% (adjustable, 1–4% is defensible). Low confidence. |
+| Cheater lists | Measured on 7 lists: the official TF2 Bot Detector list and its fork are the same list; roto holds 93% of the official list; most entries were last seen in 2021. No list publishes a false-positive rate [6]. | ×30 for 1 independent list, ×100 for 2, ×200 for 3+. Old entries count less (half the extra every 3 years). |
 | SteamRep "suspicious" | All of its entries are trade-scam bans, not cheating. | ×1.3 |
-| VAC / game ban | An estimated 15–30% of cheaters have an earlier ban against 2–4% of honest players [3][4]; 7.9% of banned accounts are repeat offenders [4]. A ban seen in casual is from another game. | ×8 when new, ×5.2 after 1 year, ×2.6 after 3, never under ×1.5; ×1.25 per extra ban, max ×12 |
-| Community ban | 20% are lifted within about a month: rule breaking, often not cheating [3]. | ×1.3 |
-| Account age | Measured: 3,926 listed cheaters against 3,255 logs.tf players, plus the age at ban of 2 million banned Steam accounts [3]. Fitted as a straight line on log age. | (days / 730) ^ -0.8, between ×0.25 and ×6. 90 days ×5.3, 1 year ×1.7, 2 years ×1, 10 years ×0.25 |
-| TF2 hours | No TF2 data. Bots idle hours; banned accounts with playtime averaged 1,752 hours [4]. Hidden hours count as nothing. | Weak: 0 h ×3.5, 100 h ×1.7, 500 h ×1, 3,000 h ×0.54 |
+| VAC / game ban | An estimated 15–30% of cheaters have an earlier ban against 2–4% of honest players [2][3]; 7.9% of banned accounts are repeat offenders [3]. A ban seen in casual is from another game. | ×8 when new, ×5.2 after 1 year, ×2.6 after 3, never under ×1.5; ×1.25 per extra ban, max ×12 |
+| Community ban | 20% are lifted within about a month: rule breaking, often not cheating [2]. | ×1.3 |
+| Account age | Measured: 3,926 listed cheaters against 3,255 logs.tf players, plus the age at ban of 2 million banned Steam accounts [2]. Fitted as a straight line on log age. | (days / 730) ^ -0.8, between ×0.25 and ×6. 90 days ×5.3, 1 year ×1.7, 2 years ×1, 10 years ×0.25 |
+| TF2 hours | No TF2 data. Bots idle hours; banned accounts with playtime averaged 1,752 hours [3]. Hidden hours count as nothing. | Weak: 0 h ×3.5, 100 h ×1.7, 500 h ×1, 3,000 h ×0.54 |
 | Profile | Non-public profiles: 12.8% of cheaters vs 11.3% of honest players [1]. | Private ×1.1, never set up ×1.8, level 0 ×1.5, limited ×2 (max ×2.5) |
 | Flagged friends | 70% of honest players have no cheater friends; 70% of cheaters have 10%+ cheater friends; ~15% of cheaters have mostly cheater friends [1]. | Any ×1.8, 10%+ of friends ×3, half or more ×6 |
-| Profile comments / chat accusations | Only 15–30% of player reports led to a conviction [6]; 6.1% of reported-but-clean accounts were banned later [3]. One accusation says little. | Comments ×1.3 to ×2; called a cheater in chat by 2 players ×1.5, 3+ ×2.5 |
+| Profile comments / chat accusations | Only 15–30% of player reports led to a conviction [4]; 6.1% of reported-but-clean accounts were banned later [2]. One accusation says little. | Comments ×1.3 to ×2; called a cheater in chat by 2 players ×1.5, 3+ ×2.5 |
 | Sniper headshots | Measured: 16,237 Sniper rifle kills in public logs.tf logs, 72% headshots. Set wider than measured so good honest Snipers aren't flagged. | Compared with an aimbot rate (~93%), between ×1 and ×30. 24/26 ×5, 15/15 ×24 |
-| Random crits | Random crits are 2–8% of ranged shots, up to 60% for melee [7]. Melee and rapid-fire weapons are left out. | Honest ~10% of kills; between ×1 and ×20 |
-| Kill rate | Cheaters' kill ratio 0.77 vs 0.40 for others in PUBG, overlapping heavily [2]. Only a rate far outside the rest of the lobby counts. | Up to ×5 |
+| Random crits | Random crits are 2–8% of ranged shots, up to 60% for melee [5]. Melee and rapid-fire weapons are left out. | Honest ~10% of kills; between ×1 and ×20 |
+| Kill rate | Good honest players top the scoreboard too, so only a rate far outside the rest of the lobby counts. | Up to ×5 |
 | Bot copied a name | No data: bots copy names by design, humans rarely share an exact name. | ×30 |
-| Demo check, weak signs | Aim snaps, flicks, double taps, backtrack: cheats make these, but so can lag. No public calibration [6]. | Low caps; high ping shrinks them to a quarter |
+| Demo check, weak signs | Aim snaps, flicks, double taps, backtrack: cheats make these, but so can lag. No public calibration [4]. | Low caps; high ping shrinks them to a quarter |
 | Demo check, proof | Aim past the 89° pitch limit: an unmodified game can't send it. | ×1000, Proven |
 | Server ban for cheating | A SourceBans ban whose reason names cheating. Treated as proof by choice; the reason is typed by an admin and can be wrong. | ×1000, Proven |
 
 ### Limits
 
 - **False positives happen**, mostly from stolen accounts that were used for cheating and later
-  returned [5], and from players who are simply very good. A high score means "watch this player",
+  returned, and from players who are simply very good. A high score means "watch this player",
   not "guilty".
 
 ### Sources
 
 1. Blackburn et al., "Cheaters in the Steam Community Gaming Social Network" (2011): https://arxiv.org/abs/1112.4915
-2. Kim & Tsvetkova, "Cheating in online gaming spreads through observation and victimization": https://arxiv.org/abs/2003.11139
-3. CheaterCheck, Steam ban statistics: https://cheatercheck.io/stats
-4. SteamBans data project (3,993 banned accounts): https://gavinschmidt47.github.io/SteamBans.html
-5. PUBG dev letter on where cheating accounts come from: https://pubg.com/en/news/6471
-6. VACnet and Overwatch conviction rates (GDC 2018): https://www.pcgamer.com/vacnet-csgo
-7. TF2 wiki, Critical hits: https://wiki.teamfortress.com/wiki/Critical_hits
-8. TF2 Bot Detector wiki: https://github.com/PazerOP/tf2_bot_detector/wiki
-9. TF2 2024 ban wave: https://pcgamer.com/games/fps/team-fortress-2s-player-count-doubles-after-fan-pressure-sees-valve-step-in-with-a-bot-demolishing-banwave-and-a-firm-line-on-appeals-no
-10. Gu & Pepe 2011, likelihood ratios of a continuous marker (method): https://pubmed.ncbi.nlm.nih.gov/20639522/
-11. logs.tf public API (own measurements): https://logs.tf/api/v1/log
+2. CheaterCheck, Steam ban statistics: https://cheatercheck.io/stats
+3. SteamBans data project (3,993 banned accounts): https://gavinschmidt47.github.io/SteamBans.html
+4. VACnet and Overwatch conviction rates (GDC 2018): https://www.pcgamer.com/vacnet-csgo
+5. TF2 wiki, Critical hits: https://wiki.teamfortress.com/wiki/Critical_hits
+6. TF2 Bot Detector wiki: https://github.com/PazerOP/tf2_bot_detector/wiki
+7. TF2 2024 ban wave: https://pcgamer.com/games/fps/team-fortress-2s-player-count-doubles-after-fan-pressure-sees-valve-step-in-with-a-bot-demolishing-banwave-and-a-firm-line-on-appeals-no
+8. Gu & Pepe 2011, likelihood ratios of a continuous marker (method): https://pubmed.ncbi.nlm.nih.gov/20639522/
+9. logs.tf public API (own measurements): https://logs.tf/api/v1/log
 
 ## Chat commands
 
