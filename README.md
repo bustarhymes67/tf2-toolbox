@@ -85,13 +85,11 @@ and shows every clue behind it with its multiplier, so you can see why.
    often cheaters show it than honest players: ×10 means ten times more common among cheaters,
    ×0.5 means twice as common among honest players. This is Bayes' rule:
    `odds = start odds × clue 1 × clue 2 × ...`
-3. **Overlapping clues count once.** Lists that copy each other are one list. Account age, hours
-   and profile all say "how established is this account", so they are one group (the strongest
-   in full, the next at half strength, and so on).
-4. **Rates need a real sample.** Headshot and crit rates are compared with a statistical test
+3. **Rates need a real sample.** Headshot and crit rates are compared with a statistical test
    (a beta-binomial Bayes factor) and only from 10 kills on. 3/3 headshots never moves the score.
-5. **Bands:** under 10% Clean, 10% Watch, 35% Suspicious, 70% Likely. **Proven** needs proof:
-   something an unmodified game can't do, like aiming past the 89° pitch limit.
+4. **What the percentage means:** under 10% is Clean, from 10% Watch, from 35% Suspicious, from
+   70% Likely. **Proven** doesn't come from the percentage: it needs hard proof, like aiming past
+   the game's 89° limit, or a server ban for cheating.
 
 Example: start 1 : 49 (2%). On one cheater list (×30): 38%, Suspicious. Plus a 90-day-old
 account (×5.3): 76%, Likely.
