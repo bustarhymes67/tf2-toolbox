@@ -100,51 +100,84 @@ The score only advises. Nothing acts on it automatically: no votekick, no report
 
 ### Where the multipliers come from
 
-The research behind these numbers was done by Claude (Anthropic's AI): it went through published
-studies and ban statistics, and measured logs.tf data and the cheater lists itself.
+The research behind these numbers was done by Claude (Anthropic's AI) in November 2026. It read
+the studies and statistics listed under Sources, and measured three things itself: Sniper
+headshots in 1,800 public logs.tf logs, the account ages of listed cheaters against logs.tf
+players, and how much the cheater lists copy each other. "Estimate" in the table means no data
+was found for that clue, so the number is a judgement and kept low.
 
-Every player starts at **2%**. There is no measured TF2 figure: 0.9% of players on a 2011 TF2
-server had a VAC ban [1], and casual bots dropped after the 2024 ban wave [7].
+Every player starts at **2%**, chosen from what is known about TF2 servers: 93 of 10,354 players
+(0.9%) on a VAC-secured TF2 server in 2011 had a VAC ban from another game [1], and casual bots
+dropped sharply after the 2024 ban wave [7].
 
 | Clue | Multiplier | Based on |
 |---|---|---|
-| On cheater lists | ×30 / ×100 / ×200 (1 / 2 / 3+ independent lists) | measured on 7 lists [6] |
-| VAC or game ban | ×8 when new → ×1.5 after 6+ years | ban statistics [2][3] |
-| Steam community ban | ×1.3 | CheaterCheck [2] |
-| SteamRep "suspicious" | ×1.3 | trade-scam bans, not cheating |
-| Account age | ×6 brand new → ×0.25 at 10 years | measured: listed cheaters vs logs.tf players [2] |
-| TF2 hours | ×3.5 at 0 h → ×0.54 at 3,000 h | banned-account data [3] |
-| Profile (private, level 0, limited) | ×1.1 to ×2.5 | Blackburn 2011 [1] |
-| Flagged friends | ×1.8 / ×3 / ×6 by share of friends | Blackburn 2011 [1] |
-| Called a cheater (comments, chat) | ×1.3 to ×2.5 | report conviction rates [2][4] |
-| Sniper headshots | ×1 to ×30, from 10 kills | measured: 16,237 logs.tf rifle kills [9] |
-| Random crits | ×1 to ×20, from 10 kills | TF2 wiki crit chances [5] |
-| Kill rate far above the lobby | up to ×5 | |
-| Bot copying a name | ×30 | |
-| Demo: aim snaps, flicks, backtrack | small, less at high ping | |
+| On cheater lists | ×30 / ×100 / ×200 (1 / 2 / 3+ independent lists) | measured on the 7 lists the toolbox downloads [6] |
+| VAC or game ban | ×8 when new → ×1.5 after 6+ years | estimate, from ban statistics [1][2][3] |
+| Steam community ban | ×1.3 | ban lift rates [2] |
+| SteamRep "suspicious" | ×1.3 | measured: all its entries are trade-scam bans |
+| Account age | ×6 brand new → ×0.25 at 10 years | measured: listed cheaters vs logs.tf players [8], plus 2 million banned accounts [2] |
+| TF2 hours | ×3.5 at 0 h → ×0.54 at 3,000 h | estimate [3] |
+| Private profile | ×1.1 | Blackburn 2011, Table 1 [1] |
+| Profile never set up / level 0 / limited | ×1.8 / ×1.5 / ×2 (×2.5 at most together) | estimate |
+| Flagged friends | ×1.8 / ×3 / ×6 by share of friends | Blackburn 2011, section 5.1 [1] |
+| Called a cheater (profile comments, chat) | ×1.3 to ×2.5 | report outcomes [2][4] |
+| Sniper headshots | ×1 to ×30, from 10 kills | measured: 16,237 logs.tf rifle kills [8] |
+| Random crits | ×1 to ×20, from 10 kills | TF2 crit chances [5]; the honest crit share is an estimate |
+| Kill rate far above the lobby | up to ×5 | estimate |
+| Bot copying a name | ×30 | estimate |
+| Demo: aim snaps, flicks, backtrack | ×1.5 per sign, up to ×6; a quarter of that at high ping | estimate [4] |
+| Marked as cheater by you | ×150 | your own judgement |
 | Demo: aim past the 89° limit | **Proven** | the game can't send it |
-| Server ban for cheating | **Proven** | the admin's ban reason |
+| Server ban for cheating | **Proven** | a choice: the admin's ban reason names cheating |
 
 <details>
 <summary><b>The evidence behind each number</b></summary>
 
-- **Cheater lists:** the official TF2 Bot Detector list and its fork are the same list, and roto
-  holds 93% of the official list, so copies count once. Most entries were last seen in 2021, so old
-  entries count less (the extra halves every 3 years). No list publishes a false-positive rate.
-- **Bans:** an estimated 15–30% of cheaters have an earlier ban, against 2–4% of honest players;
-  7.9% of banned accounts are repeat offenders. A ban seen in casual is from another game. Each
-  extra ban adds ×1.25, up to ×12.
-- **Community bans:** 20% are lifted within about a month: rule breaking, often not cheating.
-- **Account age:** fitted on 3,926 listed cheaters against 3,255 logs.tf players, plus the age at
-  ban of 2 million banned Steam accounts: (days / 730) ^ -0.8.
-- **Hours:** no TF2 data, and bots idle hours, so it is kept weak. Hidden hours count as nothing.
-- **Profile:** 12.8% of cheaters have a non-public profile, against 11.3% of honest players.
-- **Friends:** 70% of honest players have no cheater friends; 70% of cheaters have 10%+ cheater friends.
-- **Accusations:** only 15–30% of player reports led to a conviction, so one accusation says little.
-- **Headshots:** 72% of honest Sniper rifle kills on logs.tf were headshots. The test is set wider
-  than that, so good Snipers aren't flagged.
-- **Crits:** random crits are 2–8% of ranged shots, up to 60% for melee, so melee and rapid-fire
-  weapons are left out.
+- **Cheater lists (measured):** the 7 lists hold 5,369 different cheater accounts. The official
+  TF2 Bot Detector list and its fork (SisterHailey/tf2bd2) are the same list; roto's "trusted"
+  list holds 986 of the official list's 1,061 cheaters (93%); milenko's is a cumulative copy. So
+  "on 2 lists" is often one judgement, and copies count once. The median "last seen" date is July
+  2021, so old entries count less (the extra halves every 3 years). The official list is
+  maintainer-only "to avoid false positives" [6]; no list publishes a false-positive rate.
+- **SteamRep (measured):** all 52,080 of its entries are marked "suspicious" (SteamRep bans are for
+  trade scams), none as cheaters.
+- **VAC / game bans (estimate):** a ban seen in a casual match is from another game, since VAC
+  bans for TF2 keep players off Valve's servers. Honest players: 0.9% had one in 2011 [1], more
+  now that 2.4 million VAC-banned accounts are tracked [2], so about 2–4%. Cheaters: 7.9% of
+  3,993 banned accounts are repeat offenders [3] and cheaters cluster together [1], so about
+  15–30%. That gives ×8 for a new ban, fading over the years.
+- **Community bans:** 20% are lifted, on average 32 days later [2]: rule breaking, often not
+  cheating.
+- **Account age (measured):** age when seen (estimated from the Steam ID) for 3,926 listed
+  cheaters, against 3,255 players in logs.tf logs of the same years [8]: 53% of listed cheaters
+  were under 90 days old, against 0.2% of logs.tf players. Those lists are mostly bots and logs.tf
+  players are veterans, so this was mixed with the age at ban of 2,025,027 banned Steam accounts
+  [2] (33% banned within their first year, 2.7 years old on average) and an estimated age spread
+  for casual players. A straight-line fit on log age [9] gave (days / 730) ^ -0.8; it is kept
+  between ×0.25 and ×6, because old accounts get bought or stolen for cheating.
+- **Hours (estimate):** no TF2 data. 70% of 3,993 banned accounts show no playtime, and VAC-banned
+  accounts with playtime averaged 1,752 hours across their games [3], so cheaters are not only
+  low-hour players. Kept weak; hidden hours count as nothing.
+- **Profile:** in 10.2 million Steam profiles, 12.8% of flagged cheaters had a private or
+  friends-only profile, against 11.3% of everyone else [1]. Nothing was found on "never set up",
+  level 0 or limited accounts, so those are estimates.
+- **Friends:** nearly 70% of non-cheaters have no cheater friends; about 70% of cheaters have at
+  least 10% cheater friends; about 15% of cheaters have more than half [1].
+- **Accusations:** of 837 clean accounts reported for cheating on CheaterCheck, 51 (6.1%) were
+  banned later [2]. Before VACnet, 15–30% of Overwatch cases reviewed by players ended in a
+  conviction (from press coverage of Valve's GDC 2018 talk) [4]. One accusation says little.
+- **Headshots (measured):** 1,800 recent public logs.tf logs, players who were Sniper for 95%+ of
+  the game, rifle kills only (no SMG, melee, bow or Sydney Sleeper): 684 games with 10+ rifle
+  kills, 11,687 of 16,237 kills were headshots (72%). 5% of those games reach 90% or more. The
+  cheater rate (93%) is an estimate. The test is set wider than measured, so good honest Snipers
+  aren't flagged: 24/26 gives ×5, 15/15 ×24.
+- **Crits:** random crits are 2% of ranged shots, 8% at most, and 15–60% for melee; rapid-fire
+  weapons crit in 2-second bursts [5]. So melee and rapid-fire weapons are left out. logs.tf
+  doesn't record crits, so the honest share (about 10% of kills) is an estimate.
+- **Demo checks:** no public calibration exists. Even Valve's VACnet, trained on Overwatch
+  verdicts, convicted in 80–95% of the cases it sent, with a human deciding [4]; a hand-made aim
+  check deserves far less, so these stay small.
 
 </details>
 
@@ -156,15 +189,22 @@ server had a VAC ban [1], and casual bots dropped after the 2024 ban wave [7].
 
 ### Sources
 
-1. Blackburn et al., "Cheaters in the Steam Community Gaming Social Network" (2011): https://arxiv.org/abs/1112.4915
-2. CheaterCheck, Steam ban statistics: https://cheatercheck.io/stats
-3. SteamBans data project (3,993 banned accounts): https://gavinschmidt47.github.io/SteamBans.html
-4. VACnet and Overwatch conviction rates (GDC 2018): https://www.pcgamer.com/vacnet-csgo
-5. TF2 wiki, Critical hits: https://wiki.teamfortress.com/wiki/Critical_hits
-6. TF2 Bot Detector wiki: https://github.com/PazerOP/tf2_bot_detector/wiki
-7. TF2 2024 ban wave: https://pcgamer.com/games/fps/team-fortress-2s-player-count-doubles-after-fan-pressure-sees-valve-step-in-with-a-bot-demolishing-banwave-and-a-firm-line-on-appeals-no
-8. Gu & Pepe 2011, likelihood ratios of a continuous marker (method): https://pubmed.ncbi.nlm.nih.gov/20639522/
-9. logs.tf public API (own measurements): https://logs.tf/api/v1/log
+1. Blackburn et al., "Cheaters in the Steam Community Gaming Social Network" (2011): Table 1
+   (profiles and privacy), section 3.2 (the TF2 server), section 5.1 (friends).
+   https://arxiv.org/abs/1112.4915
+2. CheaterCheck, Steam ban statistics: age at ban, ban lifts, reported accounts, ban totals.
+   https://cheatercheck.io/stats
+3. SteamBans data project: 3,993 banned accounts, repeat offenders, playtime.
+   https://gavinschmidt47.github.io/SteamBans.html
+4. PC Gamer on Valve's VACnet talk at GDC 2018: Overwatch and VACnet conviction rates.
+   https://www.pcgamer.com/vacnet-csgo
+5. TF2 wiki, Critical hits: random crit chances. https://wiki.teamfortress.com/wiki/Critical_hits
+6. TF2 Bot Detector wiki: how the official list is kept. https://github.com/PazerOP/tf2_bot_detector/wiki
+7. PC Gamer on the 2024 TF2 ban wave.
+   https://pcgamer.com/games/fps/team-fortress-2s-player-count-doubles-after-fan-pressure-sees-valve-step-in-with-a-bot-demolishing-banwave-and-a-firm-line-on-appeals-no
+8. logs.tf public API: the headshot and account age measurements. https://logs.tf/api/v1/log
+9. Gu & Pepe, "Estimating the diagnostic likelihood ratio of a continuous marker" (2011): the
+   method for turning age and hours into smooth multipliers. https://pubmed.ncbi.nlm.nih.gov/20639522/
 
 ## Chat commands
 
