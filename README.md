@@ -94,7 +94,7 @@ A part of a name is sufficient. Example: `!who iva` finds Ivan.
 If you are still stuck, ask [Claude](https://claude.ai).
 
 <details>
-<summary>More details: safety, cheater score and code</summary>
+<summary>Click here for more details: VAC safety, data, cheater score and code</summary>
 
 ## Why it doesn't trigger VAC
 
