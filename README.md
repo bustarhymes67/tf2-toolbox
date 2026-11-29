@@ -139,17 +139,55 @@ Example Spy killed Example Heavy with kunai. (crit)
   m_bAlive[2] bool (false)
   m_iHealth[2] integer (1)
   m_iAccountID[2] integer (12345678)
-  m_iUserID[2] integer (437)
+  m_iUserID[2] integer (471)
   ```
-- The number in brackets is the player's slot on the server, the same in every line, and
-  `m_iAccountID` is their Steam account. The toolbox sends the command over RCON every 3 seconds,
-  collects the lines per slot, and turns the account number into the Steam ID that `status` shows
-  next to each name, so every value lands on the right player.
 - The scoreboard part has no positions, no aim and no class for anyone. The only positions in the
   whole output are your own, in the `(localplayer)` part.
-- The numbers are turned into what you see. Health is shown against the class's full health
-  once the class is known (125 for a Scout, 300 for a Heavy), kills come from `m_iScore`, and
-  "dead" from `m_bAlive`. `m_iHealth` is 0 or close to it for a dead player, so `m_bAlive` decides.
+
+### Which line belongs to which player
+
+Every line has the same shape: `field[slot] type (value)`.
+
+- **`field`** says what the value is (see the table below).
+- **`[slot]`** says which player. Every player has a slot on the server, and every line with
+  `[2]` is about the same player. The output lists one field for all slots, then the next field
+  for all slots, so the toolbox collects the lines per slot.
+- **`type`** is integer, bool (true/false) or string (text). **`(value)`** is the value.
+
+| Line in the example | What it means for the player in slot 2 |
+|---|---|
+| `m_szName[2] string (Example Scout)` | name: Example Scout |
+| `m_iPing[2] integer (29)` | ping: 29 ms |
+| `m_iScore[2] integer (1)` | kills: 1 (TF2 calls it score here) |
+| `m_iDeaths[2] integer (8)` | deaths: 8 |
+| `m_bConnected[2] bool (true)` | someone is in this slot (empty slots say false and are skipped) |
+| `m_iTeam[2] integer (2)` | team: 2 is RED, 3 is BLU |
+| `m_bAlive[2] bool (false)` | dead right now |
+| `m_iHealth[2] integer (1)` | health: 1 (not used here, because the player is dead) |
+| `m_iAccountID[2] integer (12345678)` | Steam account 12345678, which is Steam ID `[U:1:12345678]` |
+| `m_iUserID[2] integer (471)` | the number in the `userid` column of `status` |
+
+**How the toolbox knows slot 2 is Example Scout:** `m_iAccountID[2]` is 12345678, so slot 2 is
+Steam ID `[U:1:12345678]`. In the `status` output above, `[U:1:12345678]` is the line of
+"Example Scout" (and its userid, 471, matches `m_iUserID[2]` too). So slot 2's health, team,
+kills and deaths go to Example Scout's row. The toolbox matches by Steam ID, not by name, because
+names can be changed or copied (bots copy other players' names).
+
+**What health looks like** for the same player (a Scout, full health 125) at different moments:
+
+| Lines | What the toolbox shows |
+|---|---|
+| `m_bAlive[2] bool (true)`<br>`m_iHealth[2] integer (125)` | alive, full health: 125 |
+| `m_bAlive[2] bool (true)`<br>`m_iHealth[2] integer (67)` | alive, hurt: 67 of 125 |
+| `m_bAlive[2] bool (true)`<br>`m_iHealth[2] integer (185)` | alive, overhealed by a Medic: 185 |
+| `m_bAlive[2] bool (false)`<br>`m_iHealth[2] integer (1)` | dead (💀): the health number is ignored |
+
+`m_iHealth` is the health at the moment of the dump, so it changes every 3 seconds as the player
+takes damage or gets healed.
+
+**Then the numbers are turned into what you see:** health is shown against the class's full
+health once the class is known (125 for a Scout, 300 for a Heavy), and a dead player gets a 💀
+instead of a number.
 
 ### Why `g15_dumpplayer` isn't a cheat
 
@@ -176,11 +214,8 @@ Example Spy killed Example Heavy with kunai. (crit)
   (`src/io/g15.rs`) and [bd](https://github.com/leighmacdonald/bd) (`g15.go`) read the same
   command to get the scoreboard.
 
-### Why this isn't a cheat
+### What the toolbox never sees or does
 
-- **TF2 sends this data to every player.** The server includes every player's health, team,
-  score and alive state in the scoreboard data it sends to every client, and TF2 itself prints it
-  when asked. The toolbox only asks, with a command anyone can type.
 - **Nothing hidden.** No positions, no line of sight, no aim, nothing about where anyone is.
   The data that wallhacks and aimbots need isn't in any of these answers.
 - **Not live.** Health is a snapshot every 3 seconds, not a health bar that follows a fight.
@@ -188,9 +223,8 @@ Example Spy killed Example Heavy with kunai. (crit)
   anti-cheats look for, and the toolbox does none of them (see "Why it doesn't trigger VAC").
 - **Class comes from the kill feed**, which everyone sees at the top right of the screen. Until
   a player gets a kill, the toolbox doesn't know their class.
-- The community tools [TF2 Bot Detector](https://github.com/PazerOP/tf2_bot_detector) and
-  [MegaAntiCheat](https://github.com/MegaAntiCheat/client-backend) read the same console
-  output and use RCON the same way.
+- The community tool [TF2 Bot Detector](https://github.com/PazerOP/tf2_bot_detector) reads the
+  same console output and uses RCON the same way.
 
 ## How the cheater score works
 
