@@ -100,28 +100,53 @@ The score only advises. Nothing acts on it automatically: no votekick, no report
 
 ### Where the multipliers come from
 
-Each number comes from **measured** data (from logs.tf and the cheater lists) or **published
-studies**.
+The research behind these numbers was done by Claude (Anthropic's AI): it went through published
+studies and ban statistics, and measured logs.tf data and the cheater lists itself.
 
-| Clue | Evidence | Multiplier |
+Every player starts at **2%**. There is no measured TF2 figure: 0.9% of players on a 2011 TF2
+server had a VAC ban [1], and casual bots dropped after the 2024 ban wave [7].
+
+| Clue | Multiplier | Based on |
 |---|---|---|
-| Start (2%) | No measured TF2 figure. 0.9% of players on a 2011 TF2 server had a VAC ban [1]; casual bots dropped after the 2024 ban wave [7]. | 2% (adjustable, 1–4% is defensible). Low confidence. |
-| Cheater lists | Measured on 7 lists: the official TF2 Bot Detector list and its fork are the same list; roto holds 93% of the official list; most entries were last seen in 2021. No list publishes a false-positive rate [6]. | ×30 for 1 independent list, ×100 for 2, ×200 for 3+. Old entries count less (half the extra every 3 years). |
-| SteamRep "suspicious" | All of its entries are trade-scam bans, not cheating. | ×1.3 |
-| VAC / game ban | An estimated 15–30% of cheaters have an earlier ban against 2–4% of honest players [2][3]; 7.9% of banned accounts are repeat offenders [3]. A ban seen in casual is from another game. | ×8 when new, ×5.2 after 1 year, ×2.6 after 3, never under ×1.5; ×1.25 per extra ban, max ×12 |
-| Community ban | 20% are lifted within about a month: rule breaking, often not cheating [2]. | ×1.3 |
-| Account age | Measured: 3,926 listed cheaters against 3,255 logs.tf players, plus the age at ban of 2 million banned Steam accounts [2]. Fitted as a straight line on log age. | (days / 730) ^ -0.8, between ×0.25 and ×6. 90 days ×5.3, 1 year ×1.7, 2 years ×1, 10 years ×0.25 |
-| TF2 hours | No TF2 data. Bots idle hours; banned accounts with playtime averaged 1,752 hours [3]. Hidden hours count as nothing. | Weak: 0 h ×3.5, 100 h ×1.7, 500 h ×1, 3,000 h ×0.54 |
-| Profile | Non-public profiles: 12.8% of cheaters vs 11.3% of honest players [1]. | Private ×1.1, never set up ×1.8, level 0 ×1.5, limited ×2 (max ×2.5) |
-| Flagged friends | 70% of honest players have no cheater friends; 70% of cheaters have 10%+ cheater friends; ~15% of cheaters have mostly cheater friends [1]. | Any ×1.8, 10%+ of friends ×3, half or more ×6 |
-| Profile comments / chat accusations | Only 15–30% of player reports led to a conviction [4]; 6.1% of reported-but-clean accounts were banned later [2]. One accusation says little. | Comments ×1.3 to ×2; called a cheater in chat by 2 players ×1.5, 3+ ×2.5 |
-| Sniper headshots | Measured: 16,237 Sniper rifle kills in public logs.tf logs, 72% headshots. Set wider than measured so good honest Snipers aren't flagged. | Compared with an aimbot rate (~93%), between ×1 and ×30. 24/26 ×5, 15/15 ×24 |
-| Random crits | Random crits are 2–8% of ranged shots, up to 60% for melee [5]. Melee and rapid-fire weapons are left out. | Honest ~10% of kills; between ×1 and ×20 |
-| Kill rate | Good honest players top the scoreboard too, so only a rate far outside the rest of the lobby counts. | Up to ×5 |
-| Bot copied a name | No data: bots copy names by design, humans rarely share an exact name. | ×30 |
-| Demo check, weak signs | Aim snaps, flicks, double taps, backtrack: cheats make these, but so can lag. No public calibration [4]. | Low caps; high ping shrinks them to a quarter |
-| Demo check, proof | Aim past the 89° pitch limit: an unmodified game can't send it. | ×1000, Proven |
-| Server ban for cheating | A SourceBans ban whose reason names cheating. Treated as proof by choice; the reason is typed by an admin and can be wrong. | ×1000, Proven |
+| On cheater lists | ×30 / ×100 / ×200 (1 / 2 / 3+ independent lists) | measured on 7 lists [6] |
+| VAC or game ban | ×8 when new → ×1.5 after 6+ years | ban statistics [2][3] |
+| Steam community ban | ×1.3 | CheaterCheck [2] |
+| SteamRep "suspicious" | ×1.3 | trade-scam bans, not cheating |
+| Account age | ×6 brand new → ×0.25 at 10 years | measured: listed cheaters vs logs.tf players [2] |
+| TF2 hours | ×3.5 at 0 h → ×0.54 at 3,000 h | banned-account data [3] |
+| Profile (private, level 0, limited) | ×1.1 to ×2.5 | Blackburn 2011 [1] |
+| Flagged friends | ×1.8 / ×3 / ×6 by share of friends | Blackburn 2011 [1] |
+| Called a cheater (comments, chat) | ×1.3 to ×2.5 | report conviction rates [2][4] |
+| Sniper headshots | ×1 to ×30, from 10 kills | measured: 16,237 logs.tf rifle kills [9] |
+| Random crits | ×1 to ×20, from 10 kills | TF2 wiki crit chances [5] |
+| Kill rate far above the lobby | up to ×5 | |
+| Bot copying a name | ×30 | |
+| Demo: aim snaps, flicks, backtrack | small, less at high ping | |
+| Demo: aim past the 89° limit | **Proven** | the game can't send it |
+| Server ban for cheating | **Proven** | the admin's ban reason |
+
+<details>
+<summary><b>The evidence behind each number</b></summary>
+
+- **Cheater lists:** the official TF2 Bot Detector list and its fork are the same list, and roto
+  holds 93% of the official list, so copies count once. Most entries were last seen in 2021, so old
+  entries count less (the extra halves every 3 years). No list publishes a false-positive rate.
+- **Bans:** an estimated 15–30% of cheaters have an earlier ban, against 2–4% of honest players;
+  7.9% of banned accounts are repeat offenders. A ban seen in casual is from another game. Each
+  extra ban adds ×1.25, up to ×12.
+- **Community bans:** 20% are lifted within about a month: rule breaking, often not cheating.
+- **Account age:** fitted on 3,926 listed cheaters against 3,255 logs.tf players, plus the age at
+  ban of 2 million banned Steam accounts: (days / 730) ^ -0.8.
+- **Hours:** no TF2 data, and bots idle hours, so it is kept weak. Hidden hours count as nothing.
+- **Profile:** 12.8% of cheaters have a non-public profile, against 11.3% of honest players.
+- **Friends:** 70% of honest players have no cheater friends; 70% of cheaters have 10%+ cheater friends.
+- **Accusations:** only 15–30% of player reports led to a conviction, so one accusation says little.
+- **Headshots:** 72% of honest Sniper rifle kills on logs.tf were headshots. The test is set wider
+  than that, so good Snipers aren't flagged.
+- **Crits:** random crits are 2–8% of ranged shots, up to 60% for melee, so melee and rapid-fire
+  weapons are left out.
+
+</details>
 
 ### Limits
 
