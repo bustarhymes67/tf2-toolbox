@@ -93,9 +93,6 @@ A part of a name is sufficient. Example: `!who iva` finds Ivan.
 
 If you are still stuck, ask [Claude](https://claude.ai).
 
-<details>
-<summary>For developers</summary>
-
 ## Why it doesn't trigger VAC
 
 ### What VAC looks for
@@ -499,6 +496,9 @@ After you extract the ZIP, the folder has only these files:
 | **`2 - Start TF2 Toolbox.bat`** | Each time you play. |
 | `README.md`, `docs` | This page. |
 | `app` | The program itself. You do not need to open it. |
+
+<details>
+<summary>For the curious: files, code and tests</summary>
 
 ## Where everything is
 
