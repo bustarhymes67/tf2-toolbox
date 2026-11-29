@@ -1,5 +1,7 @@
 # TF2 Toolbox
 
+**Everything is vibecoded with Claude.**
+
 Cheat & bot detector, live match HUD, chat translator and more for Team Fortress 2.
 
 This program shows who is in your TF2 match. It flags likely cheaters and bots, checks demos for cheats, translates the chat, and runs HoovyGPT, an AI chat bot that talks like the Heavy.
@@ -72,7 +74,7 @@ To use HoovyGPT, open the **Duels** page and click **HoovyGPT + Duels**. It star
 | **Status** page | The connections, whether each function works, and the keys. |
 | **Help** page | Every key and every chat command, with what it does. |
 
-## Where the player data comes from (and why it isn't a cheat)
+## Where the player data comes from
 
 The Players page and the mini HUD show things like enemy health, class, kills and who is dead.
 That can look like a cheat, so here is exactly where each value comes from. Everything is text
