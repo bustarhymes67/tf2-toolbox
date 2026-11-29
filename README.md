@@ -113,19 +113,12 @@ TF2 Toolbox does **none** of these. It is a separate program, like Discord or OB
 - With the launch option `-condebug`, TF2 itself copies everything its console shows into a plain text file: `Team Fortress 2\tf\console.log`. This includes chat lines, kill messages and the answers to commands.
 - The toolbox opens that file **for reading only**, the way Notepad would, and reads the new lines as they are added. It never writes to it.
 - Example line: `xX_aim_god_Xx :  gg ez`. The toolbox sees "a player said something" and translates it if it's in another language.
-- `-conclearlog` makes TF2 start a fresh, empty log each time it launches, so the file doesn't grow forever.
 
 Reading a text file that the game writes on its own doesn't touch the game in any way. VAC has no reason to look at it.
 
 ### 2. RCON: TF2's own remote console
 
-**What it is.** RCON (Remote CONsole) is a feature Valve built into every Source game. It lets a program send a line to the game's console, the same console you open with `~`, and get the console's answer back. Server admins use it every day. TF2 only accepts RCON because of these launch options:
-
-| Launch option | What it does |
-|---|---|
-| `-usercon` | Turns RCON on in your game (normally only servers have it). |
-| `+ip 0.0.0.0`, `+hostport 27069`, `+net_start` | Starts TF2's network listener on port 27069, where RCON connects. |
-| `+rcon_password <random>` | The password. The setup makes a random one; without it TF2 refuses the connection. |
+**What it is.** RCON (Remote CONsole) is a feature Valve built into every Source game. It lets a program send a line to the game's console, the same console you open with `~`, and get the console's answer back. Server admins use it every day. TF2 only accepts RCON because of the launch options `-usercon`, `+rcon_password` (a random password the setup makes) and `+ip`, `+hostport 27069`, `+net_start` (see "What the setup does").
 
 **How the toolbox uses it, step by step:**
 1. It opens a normal network connection (TCP) to `127.0.0.1:27069`. That is your own computer, so nothing leaves your PC.
@@ -139,7 +132,7 @@ Reading a text file that the game writes on its own doesn't touch the game in an
 |---|---|---|
 | `status` | Every 10 seconds | The players on the server: name, Steam ID, time played, ping. Any player can type it. |
 | `tf_lobby_debug` | Every 10 seconds | Which team each player is on in a matchmaking lobby. |
-| `g15_dumpplayer` | Every 3 seconds | The scoreboard: name, ping, team, health, score, deaths, alive or dead (no class: that comes from the kill feed). It exists for Logitech G15 keyboard screens and works because of `-g15`. |
+| `g15_dumpplayer` | Every 3 seconds | The scoreboard: health, team, kills, alive or dead. Works because of `-g15`; see "Where the player data comes from". |
 | `say "..."` / `say_team "..."` | Only when a chat feature you turned on posts, or a player uses a chat command (`!who`, `!speak`, ...) | A normal chat message from you. |
 | `ds_enable`, `ds_record`, `ds_stop`, `ds_mark` | Only with the cheat check | TF2's own demo recorder: start, stop, bookmark. |
 | `callvote kick "<id> cheating"` | Only when you click **Votekick** | The same vote as from TF2's own scoreboard menu. |
@@ -150,7 +143,7 @@ None of these is a cheat command. None needs `sv_cheats`, and each one is someth
 **Why it's safe even though it's an external program controlling TF2:**
 - **The game does the work itself.** RCON is a door Valve built into the game. The toolbox doesn't break in: it knocks with the password, and TF2 runs ordinary console commands with its own code. Nothing in the game's memory or code changes. Only the console gets a text line, as if you typed it.
 - **"External" isn't what VAC checks for.** External cheats are also caught. They aren't caught for running beside the game, but for **reading the game's memory** (`ReadProcessMemory`, used to find player positions) or **faking your input**. The toolbox does neither. All it knows about the match comes from the text answers above, which TF2 gives to anyone who types those commands.
-- **Nothing hidden.** These commands only answer with data TF2 already sends every player: `status` is the player list anyone can type, and the scoreboard data is what Tab shows plus each player's health, which TF2 itself shows to Spies and spectators (see "Where the player data comes from"). No positions behind walls, no aim, nothing a wallhack or aimbot needs.
+- **Nothing hidden.** These commands only answer with data TF2 already sends every player. "Where the player data comes from" shows exactly what each one answers.
 
 ### 3. Demos: TF2's own recordings
 
@@ -329,12 +322,6 @@ instead of a number.
 - **Nothing hidden.** No positions, no line of sight, no aim, nothing about where anyone is.
   The data that wallhacks and aimbots need isn't in any of these answers.
 - **Not live.** Health is a snapshot every 3 seconds, not a health bar that follows a fight.
-- **No memory reading, no injected code, no fake input.** Those are what VAC and other
-  anti-cheats look for, and the toolbox does none of them (see "Why it doesn't trigger VAC").
-- **Class comes from the kill feed**, which everyone sees at the top right of the screen. Until
-  a player gets a kill, the toolbox doesn't know their class.
-- The community tool [TF2 Bot Detector](https://github.com/PazerOP/tf2_bot_detector) reads the
-  same console output and uses RCON the same way.
 
 ## How the cheater score works
 
@@ -476,7 +463,6 @@ You can read all of the code: `1 - Install.bat` and `app/tf2_setup.py`. The setu
 3. If you want the cheat check, it downloads `cli.exe` from the official [demo-analysis v3 release](https://github.com/Nocrex/demo-analysis/releases/tag/v3), checks the SHA-256 checksum that GitHub publishes, and saves it as `app\tools\demo-analysis.exe`. If the checksum is wrong, it does not save the file.
 4. It closes Steam (Steam deletes changes to its settings when it closes) and makes a backup copy of the Steam settings file (`localconfig.vdf`).
 5. It adds these TF2 launch options. It keeps your other launch options. It does not change TF2 files.
-6. It saves the keys that you paste in `C:\Users\<you>\.secrets\tf2translator\.env`.
 
 | Option | Function |
 |---|---|
@@ -486,8 +472,6 @@ You can read all of the code: `1 - Install.bat` and `app/tf2_setup.py`. The setu
 | `-usercon`, `+rcon_password <random>` | The scanner sends commands to TF2 (RCON), for example `status` and chat lines. Only a program with the random password can do this. |
 | `+ip 0.0.0.0`, `+hostport 27069`, `+net_start` | These start the network function of TF2 that RCON uses. |
 | `+ds_enable 0` or `+ds_enable 2` | Only with the cheat check. `0` (the default, **Record only with a flagged player** on): TF2 records only when the scanner types `ds_record`, which it does while a player with a serious flag (or your mark) is in your match; it types `ds_stop` 1 minute after the last one leaves. `2` (that switch off): TF2 records a demo of each match. The scanner deletes demos where nothing was found. The switch also tells a running TF2 at once (`ds_enable` over RCON). |
-
-NOTE: The scanner does not read or change the memory of the game. It only reads `console.log`, the demo files, and the answers to console commands.
 
 ## The folder
 
