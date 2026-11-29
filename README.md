@@ -88,6 +88,39 @@ that TF2 prints itself: the toolbox never reads the game's memory.
 | Killstreaks, headshots, crits, weapons | the kill feed in `console.log` | each kill |
 | Country, account age, hours, bans | Steam's public profile data and steamhistory.net, over the internet | once per player |
 
+### What the console output looks like
+
+Real output from a casual match, with made-up names and Steam IDs. You get the same by typing the
+command in your own console.
+
+`status`:
+```
+hostname: Valve Matchmaking Server (Frankfurt srcds4020-fra2 #255)
+map     : pl_frontier_final at: 0 x, 0 y, 0 z
+players : 22 humans, 0 bots (32 max)
+# userid name                uniqueid            connected ping loss state
+#    471 "Example Scout"     [U:1:12345678]      12:27       91    0 active
+#    437 "Example Heavy"     [U:1:23456789]      47:21       76    0 active
+```
+`[U:1:12345678]` is the player's Steam ID; the toolbox turns it into the long form
+(7656119...) for Steam's website.
+
+`tf_lobby_debug` (DEFENDERS is RED, INVADERS is BLU):
+```
+CTFLobbyShared: ID:0001234abcd56789  22 member(s), 0 pending
+  Member[0] [U:1:12345678]  team = TF_GC_TEAM_DEFENDERS  type = MATCH_PLAYER
+  Member[1] [U:1:23456789]  team = TF_GC_TEAM_INVADERS  type = MATCH_PLAYER
+```
+
+The kill feed, which TF2 writes to `console.log` for every kill:
+```
+Example Soldier killed Example Scout with tf_projectile_rocket.
+Example Spy killed Example Heavy with kunai. (crit)
+```
+`tf_projectile_rocket` is a Soldier weapon, so the toolbox shows that player as a Soldier.
+
+`g15_dumpplayer`: see below.
+
 ### How `g15_dumpplayer` works
 
 - It's a console command Valve built into TF2 for the screens on Logitech G15 keyboards. The
