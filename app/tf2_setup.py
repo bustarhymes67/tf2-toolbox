@@ -316,7 +316,7 @@ def main():
     if gemini or groq:
         cfg["heavy_talks"] = True
         scanner.save_config(cfg)
-        print("\nHoovyGPT is ready. In the scanner, open the Duels page and click 'HoovyGPT + Duels'"
+        print("\nHoovyGPT is ready. In the scanner, open the HoovyGPT page and click the HoovyGPT switch"
               " to switch it on. It starts off each time, so it never talks by surprise.")
     else:
         print("No AI key was saved, so HoovyGPT stays off. Run '1 - Install.bat' again to add one.")
