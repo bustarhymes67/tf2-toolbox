@@ -131,7 +131,7 @@ class WebPlayersTest(unittest.TestCase):
             run("players_act", "mark")
             s = run("players_act", "mute")
             self.assertIn(DAN, a.cfg["speak_muted"])
-            self.assertEqual({k: t for g_ in s["panel"]["actions"] for k, t, *_ in g_}["mute"], "Allow their !speak")
+            self.assertEqual({k: t for g_ in s["panel"]["actions"] for k, t, *_ in g_}["mute"], "Unblock player")
             run("players_act", "mute")
             g.sent.clear()
             run("players_act", "say")

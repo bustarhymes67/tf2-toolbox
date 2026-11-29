@@ -31,13 +31,13 @@ STRONG_STAMPS = ("CHEATER", "BANNED", "BOT")
 
 # The buttons' names (verb + what). The keys and methods stay screens.PLAYER_ACTIONS'.
 ACTION_LABELS = {"kick": "Votekick", "mark": "Mark as cheater", "history": "Open on SteamHistory \u2197",
-                 "mute": "Block their !speak", "say": "Post their summary", "stats": "Post their stats",
+                 "mute": "Block player", "say": "Post their summary", "stats": "Post their stats",
                  "friends": "Post their friends here", "ip": "Send fake IP"}
-UNDO_LABELS = {"mark": "Unmark as cheater", "mute": "Allow their !speak"}
+UNDO_LABELS = {"mark": "Unmark as cheater", "mute": "Unblock player"}
 ACTION_GROUPS = ("Act on them", "Post in chat")
 ACTION_HINTS = {"mark": "Only for you; remembered.",
                 "history": "Opens their SteamHistory page in your browser.",
-                "mute": "The toolbox ignores their !speak (it stops translating it into chat). Remembered."}
+                "mute": "The toolbox ignores everything they type: no commands, no translation, no HoovyGPT replies. Remembered."}
 KICK_ENEMY = "Votes only work on your own team"
 # The toolbar's Post in chat menu: (action key, name, the App method that posts it).
 # (key, name, the message or None, what it says instead when there is none yet)

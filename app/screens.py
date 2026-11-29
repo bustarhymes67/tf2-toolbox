@@ -77,7 +77,7 @@ FILTERS = (("all", "Everyone"), ("flagged", "Flagged"), ("cheaters", "Cheaters")
 # The selected player's buttons: (group, ((key, text, App method), ...)).
 PLAYER_ACTIONS = (
     ("Act on them", (("kick", "Votekick", "votekick"), ("mark", "Mark cheater", "toggle_mark"),
-                     ("history", "SteamHistory", "open_steamhistory"), ("mute", "Mute !speak", "toggle_speak_mute"))),
+                     ("history", "SteamHistory", "open_steamhistory"), ("mute", "Block player", "toggle_speak_mute"))),
     ("Say in chat", (("say", "Summary", "say_in_chat"), ("stats", "Stats", "say_stats"),
                      ("friends", "Friends", "say_friends"), ("ip", "Send fake IP", "say_ip"))),
 )
@@ -502,12 +502,12 @@ class ScreensMixin:
         speak = "on" if cfg["translate_command"] else "off: switch it on on the Chat page"
         demo = self.demo_state
         return [
-            ("Duels", "off" if not self.ai_on else "ok" if connected else "warn",
-             "off: switch them on on the Duels page" if not self.ai_on else
+            ("Duels", "off" if not cfg["duels_on"] else "ok" if connected else "warn",
+             "off: switch them on on the Duels page" if not cfg["duels_on"] else
              f"on, {len(self.chat_duels)} running" if connected else f"on, {waiting}"),
             ("!speak", "off" if not cfg["translate_command"] else "ok" if connected else "warn",
              (speak if connected or not cfg["translate_command"] else f"on, {waiting}")
-             + (f" · {muted} player{'s' * (muted != 1)} muted" if muted else "")),
+             + (f" · {muted} player{'s' * (muted != 1)} blocked" if muted else "")),
             ("!who", "off" if not cfg["who_command"] else "ok" if connected else "warn",
              "off: switch it on on the Chat page" if not cfg["who_command"] else "on" if connected else f"on, {waiting}"),
             ("Info commands",) + self.info_health(connected, waiting),

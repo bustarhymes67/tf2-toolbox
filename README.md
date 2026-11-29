@@ -48,7 +48,7 @@ The setup saves the keys in `C:\Users\<you>\.secrets\tf2translator\.env`, not in
 | **F9** | Shows or hides the scanner window. |
 | **F8** | Unlocks the translations, so you can move them. Push it again to lock them. |
 
-To use HoovyGPT, open the **Duels** page and click **HoovyGPT + Duels**. It starts off each time, so it never talks by surprise. When it is on, it answers chat lines from other players from your account. Every other answer starts with `HoovyGPT:`, so players know that it is the bot. Players can type `!badbot` to mute it and `!goodbot` to unmute it.
+To use HoovyGPT, open the **Duels** page and switch **HoovyGPT** on. It starts off each time, so it never talks by surprise. Duels have their own switch on the same page, and it stays as you left it. When it is on, it answers chat lines from other players from your account. Every other answer starts with `HoovyGPT:`, so players know that it is the bot. Players can type `!badbot` to mute it and `!goodbot` to unmute it.
 
 ## What the scanner shows
 
@@ -58,7 +58,7 @@ To use HoovyGPT, open the **Duels** page and click **HoovyGPT + Duels**. It star
 | Alerts | A short message at the top of the screen when the scanner finds something. |
 | **Players** page | Both teams with class, HP, kills/deaths and flags. Filters (flagged, cheaters, new accounts) and search. Click a player for the reasons, Votekick, Mark cheater, SteamHistory and chat buttons. |
 | **Cheat check** page | What demo-analysis found in the demo of your match, with the tick to jump to. **Export evidence** makes a folder next to the demos for the selected player: a copy of the demo, the saved detections and `report.txt` (SteamID64, profile link, each check with its ticks and the `demo_gototick` command). **Record only with a flagged player** (on by default): TF2 records a demo only while someone flagged is in your match, so clean matches never fill your disk. The page shows if a recording is running. |
-| **Duels** page | HoovyGPT on or off, running duels and their scores, the AI model and the free answers left today. |
+| **Duels** page | Two switches, HoovyGPT and Duels; running duels and their scores, the AI model and the free answers left today. |
 | **Chat** page | Announcer, "ez" after your kills, post translations in chat, country kill score, auto-reconnect when idle, and the chat commands (each on or off). |
 | **Status** page | The connections, whether each function works, and the keys. |
 | **Help** page | Every key and every chat command, with what it does. |

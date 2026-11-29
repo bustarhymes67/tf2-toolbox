@@ -58,7 +58,7 @@
             ${s.settings.map(x => `
             <div class="set" data-key="${esc(x.key)}"><div class="st"><b></b><span>${esc(x.about)}</span></div>
               <span class="sw" data-on="0" role="switch" tabindex="0"></span><span class="swtxt">OFF</span></div>`).join("")}
-            <div class="set" data-key="muted"><div class="st"><b>!speak: blocked players</b><span>Players whose !speak you blocked in their panel (Block their !speak). Click to let them all use it again.</span></div><span class="val"></span></div>
+            <div class="set" data-key="muted"><div class="st"><b>Blocked players</b><span>Players you blocked in their panel (Block player): no commands, translation or HoovyGPT for them. Click to unblock them all.</span></div><span class="val"></span></div>
           </div>
           <div class="pnl" style="flex:.7">
             <div class="pnl-h"><span class="lab">Last posts</span><span class="num" id="chat-count" title="This session: lines that reached the chat, and lines the server refused (TF2's spam limit)"></span></div>

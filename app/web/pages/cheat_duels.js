@@ -255,7 +255,8 @@
     sec.innerHTML = `
       <div class="ph"><h1>HoovyGPT</h1><span class="crumb">// AI chat bot + duels</span></div>
       <div class="pad">
-        <div class="bigsw brk"><span class="sw" role="switch" tabindex="0"></span><span class="swtxt"></span><div><b class="dtitle"></b><span class="dabout"></span></div></div>
+        <div class="bigsw brk hv swai"><span class="sw" role="switch" tabindex="0"></span><span class="swtxt"></span><div><b>HoovyGPT</b><span>Heavy answers chat from your account. Starts off each time the toolbox starts.</span></div></div>
+        <div class="bigsw brk swduels"><span class="sw" role="switch" tabindex="0"></span><span class="swtxt"></span><div><b class="dtitle"></b><span class="dabout"></span></div></div>
         <div class="row">
           <div class="pnl" style="flex:1.3">
             <div class="pnl-h"><span class="lab">Running now</span><span class="dcount"></span><span style="margin-left:auto"></span><button class="btn sm ghost dstop" data-a="duels_stop">Stop all duels</button></div>
@@ -286,7 +287,8 @@
         </div>
       </div>`;
     sec.querySelectorAll("[data-a]").forEach(b => b.onclick = () => LS.act(b.dataset.a));
-    bindSwitch($(sec, ".bigsw .sw"), "duels_toggle");
+    bindSwitch($(sec, ".swduels .sw"), "duels_toggle");
+    bindSwitch($(sec, ".swai .sw"), "ai_toggle");
     // The !badbot choice: its buttons come from the state (named by what each does).
     $(sec, ".seg").onclick = e => {
       const b = e.target.closest("button[data-lock]");
@@ -313,8 +315,9 @@
     const sec = document.getElementById("p-duels");
     if (!sec || s.error) return;
     if (!duelsBuilt) buildDuels(sec);
-    setSwitch($(sec, ".bigsw .sw"), s.on, s.text);
-    $(sec, ".bigsw .swtxt").classList.toggle("wide", s.text.length > 3);
+    setSwitch($(sec, ".swduels .sw"), s.on, s.text);
+    setSwitch($(sec, ".swai .sw"), s.ai.on, s.ai.text);
+    $(sec, ".swai .swtxt").classList.toggle("wide", s.ai.text.length > 3);
     $(sec, ".dtitle").textContent = s.title;
     $(sec, ".dabout").textContent = s.about;
     $(sec, ".dcount").textContent = s.duels.length ? `${s.duels.length} duel${s.duels.length === 1 ? "" : "s"}` : "";

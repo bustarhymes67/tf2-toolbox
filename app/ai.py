@@ -568,15 +568,10 @@ class AIMixin:
     # --- AI chat: answers chat through Google's Gemini, with Groq as the backup ------------
 
     def toggle_ai(self):
-        """The HoovyGPT + Duels button: on or off at once, and it says nothing in chat. Duels work
-        without an API key; Heavy only talks with one that works. Remembered for the next start."""
+        """The HoovyGPT switch: Heavy answers chat while it's on (with a key that works). It says
+        nothing in chat, starts off each launch, and leaves the Duels switch alone."""
         self.ai_on = not self.ai_on
-        if self.cfg["duels_on"] != self.ai_on:
-            self.cfg["duels_on"] = self.ai_on
-            save_config(self.cfg)
-        if not self.ai_on:
-            self.chat_duels = []  # duels go off with it
-        else:
+        if self.ai_on:
             self.ai_muted = False
             saved = load_secrets()
             for name in ("groq_api_key", "gemini_api_key"):  # pasted into the secrets file since the scanner started?

@@ -169,10 +169,6 @@ class App(ChatMixin, DuelsMixin, InfoCommandsMixin, HudMixin, AIMixin, ScreensMi
         self.show_page(cfg["page"])  # a page saved under an old name opens under its new one
         self.toast = Toast(root, (FONT_UI_BOLD, 12), (FONT_LABEL, 9))
         self.hud_init()
-        # Duels come back on after a restart if they were on, as Heavy can't talk; with heavy_talks
-        # on it all starts off, so Heavy never starts talking by surprise.
-        if cfg["duels_on"] and not cfg["heavy_talks"]:
-            self.toggle_ai()
         for line in history or []:
             self.handle_line(line, live=False)
 
@@ -250,16 +246,21 @@ class App(ChatMixin, DuelsMixin, InfoCommandsMixin, HudMixin, AIMixin, ScreensMi
                 self.match_chat.append((time.time(), self.sid_by_name(chat[0]), chat[0], chat[1]))
             # The translator reads chat from here, not from the file. Your own lines aren't passed on:
             # they're mostly the scanner's "X said: ..." posts, which would each cost a Google request.
-            if live and self.translator_lines is not None and not (me and chat[0] == me.name):
+            # A player you blocked (Block player in their panel) gets nothing from your account: their
+            # lines aren't translated, and their commands and HoovyGPT questions get no answer.
+            blocked = self.sid_by_name(chat[0]) in self.cfg["speak_muted"]
+            if live and self.translator_lines is not None and not (me and chat[0] == me.name) and not blocked:
                 self.translator_lines.put(line)
             if live:
                 self.note_my_chat(*chat)
+            if live and not blocked:
                 self.duel_command(*chat)
                 self.translate_command(*chat)
                 self.who_command(*chat)
                 self.info_command(*chat)
                 self.kick_command(*chat)
                 self.ai_chat(*chat)
+            if live:
                 self.log_chat(*chat)  # after: the question isn't part of its own context
         elif m := KILL_RE.match(line):
             killer, victim = self.sid_by_name(m["killer"]), self.sid_by_name(m["victim"])

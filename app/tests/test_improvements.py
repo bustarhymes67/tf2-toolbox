@@ -28,14 +28,16 @@ def player(name, hours, days, bans=None):
 
 class DuelsStayOnTest(unittest.TestCase):
     def test_the_button_is_remembered_across_restarts(self):
-        g = Game(heavy_talks=False, duels_on=True)
-        self.assertTrue(g.app.ai_on)  # on from the start: duels work right after a restart
+        g = Game(heavy_talks=True, duels_on=True)
+        self.assertFalse(g.app.ai_on)  # HoovyGPT starts off; duels work right after a restart
 
         def script(g):
-            g.on_screen_thread(g.app.toggle_ai)
+            heavy = g.app.ai_on
+            g.on_screen_thread(g.app.toggle_duels)
             self.assertFalse(g.app.cfg["duels_on"])
-            g.on_screen_thread(g.app.toggle_ai)
+            g.on_screen_thread(g.app.toggle_duels)
             self.assertTrue(g.app.cfg["duels_on"])
+            self.assertEqual(g.app.ai_on, heavy)  # the Duels switch leaves HoovyGPT alone
             g.say("dan", "!duel Hank", 0.8)
             self.assertTrue(g.app.chat_duels)
         g.play(script)
@@ -203,6 +205,13 @@ class TranslateCommandTest(unittest.TestCase):
             g.say("dan", "!speak russian spam", 0.5)
             g.say("Hank", "!speak russian hello", 0.6)
             self.assertEqual(asked, ["hello"])  # only the one who isn't muted
+            heard = []  # a blocked player's lines reach no other command, nor HoovyGPT
+            a.who_command = lambda name, msg, team: heard.append(("who", name))
+            a.ai_chat = lambda name, msg, team: heard.append(("ai", name))
+            g.say("dan", "!who Hank", 0.3)
+            g.say("Hank", "hi heavy", 0.3)
+            self.assertEqual(heard, [("who", "Hank"), ("ai", "Hank")])
+            del a.who_command, a.ai_chat
             g.on_screen_thread(a.toggle_speak_mute)  # the same button: Unmute
             self.assertEqual(a.cfg["speak_muted"], [])
             g.say("dan", "!speak russian back", 0.6)
@@ -465,7 +474,7 @@ class AppTest(unittest.TestCase):
             self.assertTrue(a.chat_duels, g.said())
             g.on_screen_thread(a.toggle_ai)
             self.assertFalse(a.ai_on)
-            self.assertEqual(a.chat_duels, [])
+            self.assertTrue(a.chat_duels)  # HoovyGPT off leaves the duels running
         try:
             Game(gemini_api_key="", groq_api_key="").play(script)
         finally:

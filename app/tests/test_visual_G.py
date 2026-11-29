@@ -124,7 +124,7 @@ class PageFilesTest(unittest.TestCase):
 
     def test_brackets_only_on_main_panels(self):
         js = page_file("cheat_duels.js")
-        self.assertEqual(js.count(" brk"), 2)  # the FOUND bar and the HoovyGPT switch
+        self.assertEqual(js.count(" brk"), 3)  # the FOUND bar and the HoovyGPT and Duels switches
 
 
 if __name__ == "__main__":

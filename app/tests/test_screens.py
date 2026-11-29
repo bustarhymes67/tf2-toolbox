@@ -180,7 +180,7 @@ class ScreensTest(unittest.TestCase):
             self.assertEqual(set(health), set(screens.HEALTH_ROWS))
             self.assertEqual(health["Duels"][0], "ok")
             self.assertEqual(health["Translator"], ("ok", "working"))
-            a.ai_on = False
+            a.cfg["duels_on"] = False
             a.cfg["translate_command"] = False
             a.demo_state = "tools/demo-analysis.exe is missing"
             tf2_translator.resting_until[tf2_translator.google] = time.time() + 600

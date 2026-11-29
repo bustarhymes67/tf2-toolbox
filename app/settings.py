@@ -73,9 +73,9 @@ DEFAULTS = {
     # !check, !stats, !mystats, !hours, !cheaters, !roast, !ip and !help (info_commands.py): each on or off.
     "info_commands": {"check": True, "stats": True, "mystats": True, "hours": True, "cheaters": True,
                       "roast": True, "ip": True, "help": True},
-    "speak_muted": [],            # Steam IDs whose !speak is ignored (Mute !speak in a player's panel)
+    "speak_muted": [],            # Steam IDs of blocked players: everything they type is ignored (Block player in their panel)
     "heavy_talks": False,         # False: HoovyGPT never says or asks anything, whatever keys are set
-    "duels_on": False,            # the HoovyGPT + Duels button, kept across restarts while heavy_talks is off
+    "duels_on": False,            # the Duels switch (HoovyGPT page): !duel works while it's on
     "ai_lock": None,              # HoovyGPT kept "on" or "muted" (the Lock button)
     "ai_model": "auto",           # HoovyGPT's model (the Model button): "auto" = AI_MODELS from the top
     "page": "Players",            # the page that's open

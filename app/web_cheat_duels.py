@@ -302,10 +302,11 @@ def duels_state(app):
     heavy = bool(app.cfg["heavy_talks"])
     state = {
         "heavy": heavy,
-        "title": "HoovyGPT + Duels" if heavy else "Duels",
-        "about": "Players start a duel by typing !duel and a name in chat.",
-        "on": bool(app.ai_on),
-        "text": "OFF" if not app.ai_on else "MUTED (!badbot)" if app.ai_muted else "ON",
+        "title": "Duels",
+        "about": "Players start a duel by typing !duel and a name in chat. Remembered after a restart.",
+        "on": bool(app.cfg["duels_on"]),
+        "text": "ON" if app.cfg["duels_on"] else "OFF",
+        "ai": {"on": bool(app.ai_on), "text": "OFF" if not app.ai_on else "MUTED (!badbot)" if app.ai_muted else "ON"},
         "duels": duel_rows(app),
         "commands": [list(c) for c in DUEL_COMMANDS],
         "stop_preview": stop_preview(app),
@@ -326,6 +327,11 @@ def duels_state(app):
 
 @action("duels_toggle")
 def _duels_toggle(app):
+    app.toggle_duels()
+
+
+@action("ai_toggle")
+def _ai_toggle(app):
     app.toggle_ai()
 
 

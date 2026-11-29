@@ -8,6 +8,7 @@ from collections import Counter, deque
 
 from game_log import G15_TEAMS
 from chat import CHAT_LIMIT, duel_name, fits, quoted
+from settings import save_config
 
 # --- players and flags ----------------------------------------------------------
 
@@ -106,11 +107,19 @@ class DuelsMixin:
             return None, f"nobody here is called '{text}'"
         return None, f"'{text}' matches {', '.join(quoted(p.name) for p in matches[:3])}. Type more of the name"
 
+    def toggle_duels(self):
+        """The Duels switch: !duel works while it's on. Remembered for the next start; switching it
+        off ends the running duels."""
+        self.cfg["duels_on"] = not self.cfg["duels_on"]
+        save_config(self.cfg)
+        if not self.cfg["duels_on"]:
+            self.chat_duels = []
+
     def duel_command(self, name, msg, team):
         """Answers every "!duel ..." command typed in chat, by anyone."""
         if not (m := DUEL_RE.match(msg)):
             return
-        if not self.ai_on:
+        if not self.cfg["duels_on"]:
             if (me := self.players.get(self.me)) and name == me.name:
                 self.notify("Duels are off: switch them on on the Duels page, then type !duel again")
             return

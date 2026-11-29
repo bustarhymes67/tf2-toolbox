@@ -598,8 +598,9 @@ class ChatMixin:
         save_config(self.cfg)
 
     def toggle_speak_mute(self):
-        """Mute !speak / Unmute !speak in a player's panel: their !speak is ignored from now on,
-        also after a restart and in later matches. What they had waiting to be said is dropped."""
+        """Block player / Unblock in a player's panel: everything they type is ignored from now on
+        (commands, translation, HoovyGPT), also after a restart and in later matches. What they had
+        waiting to be said is dropped."""
         p = self.players.get(self.selected)
         if not p or p.sid == self.me:
             return
@@ -609,14 +610,14 @@ class ChatMixin:
         if not was_muted:
             self.announce_queue = deque(e for e in self.announce_queue if not e[2].startswith(f"{p.name} said: "))
         save_config(self.cfg)
-        self.notify(f"{p.name}'s !speak is {'muted' if p.sid in muted else 'back on'}")
+        self.notify(f"{p.name} is {'blocked: no commands, translation or HoovyGPT' if p.sid in muted else 'unblocked'}")
 
     def unmute_all_speak(self):
-        """The !speak: muted players card on the Chat page: everyone can use !speak again."""
+        """The Blocked players card on the Chat page: everyone can use the commands again."""
         count = len(self.cfg["speak_muted"])
         self.cfg["speak_muted"] = []
         save_config(self.cfg)
-        self.notify(f"Unmuted {count} player{'s' * (count != 1)}" if count else "Nobody is muted")
+        self.notify(f"Unblocked {count} player{'s' * (count != 1)}" if count else "Nobody is blocked")
 
     def toggle_translate_command(self):
         """The !speak pill on the Chat page: !speak stops working until it's clicked again."""

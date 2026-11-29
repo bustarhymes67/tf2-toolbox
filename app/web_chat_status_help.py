@@ -136,8 +136,8 @@ def help_state(app):
          "note": "Switch !speak off or on on the Chat page. "
                  "Block one player's !speak in their panel (click them on the Players page)."},
         {"id": "heavy", "title": "HoovyGPT", "rows": rows(HEAVY_COMMANDS),
-         "note": "Switch it on with HoovyGPT + Duels on the HoovyGPT page."},
-        {"id": "duels", "title": "Duels", "rows": rows(DUEL_COMMANDS), "note": "Duels work while HoovyGPT + Duels is on."},
+         "note": "Switch it on with the HoovyGPT switch on the HoovyGPT page."},
+        {"id": "duels", "title": "Duels", "rows": rows(DUEL_COMMANDS), "note": "Duels work while the Duels switch is on."},
         {"id": "info", "title": "Other chat commands", "rows": [],
          "link": {"page": "Chat", "text": "!who, !stats, !mystats, !roast and the other chat commands: "
                                           "switch them and see what each one does on the Chat page."},

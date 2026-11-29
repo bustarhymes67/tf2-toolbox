@@ -121,6 +121,7 @@ class Game:
         self.app.chat_limit.tier1, self.app.chat_limit.tier2 = 4.0, 30.0
         self.app.chat_limit.talked = self.app.chat_limit.attempted = time.time() - 5
         self.app.ai_on = True  # not through the button: that would try the fake keys online
+        self.app.cfg["duels_on"] = True
         time.sleep(0.3)
         self.sent.clear()
         self.commands.queue.clear()

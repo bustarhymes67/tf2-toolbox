@@ -110,8 +110,9 @@ class WebCheatDuelsTest(unittest.TestCase):
                 g.on_screen_thread(lambda: run_action(a, args[0], args[1:]))
 
             s = state()
-            self.assertEqual(s["title"], "HoovyGPT + Duels")
+            self.assertEqual(s["title"], "Duels")
             self.assertTrue(s["on"])
+            self.assertTrue(s["ai"]["on"])
             self.assertEqual(s["commands"], [list(c) for c in screens.DUEL_COMMANDS])
             self.assertEqual(s["duels"], [])
             self.assertEqual([c[0] for c in s["model"]["choices"]], ["auto"] + [m for _, m in AI_MODELS])
@@ -119,11 +120,17 @@ class WebCheatDuelsTest(unittest.TestCase):
             self.assertEqual(len(s["tokens"]["rows"]), len(AI_MODELS))
             self.assertEqual(sum(r[0] == ">" for r in s["tokens"]["rows"]), 1)
 
-            act("duels_toggle")
-            self.assertFalse(a.ai_on)
+            act("duels_toggle")  # the two switches are apart
+            self.assertFalse(a.cfg["duels_on"])
+            self.assertTrue(a.ai_on)
             self.assertEqual(state()["text"], "OFF")
             act("duels_toggle")
             self.assertTrue(state()["on"])
+            a.toggle_ai = lambda: setattr(a, "ai_on", not a.ai_on)  # the real one would try the fake keys online
+            act("ai_toggle")
+            self.assertEqual((state()["ai"]["text"], a.cfg["duels_on"]), ("OFF", True))
+            act("ai_toggle")
+            del a.toggle_ai
 
             # Running duels, from App.duel_entries, with each side's team colour.
             a.board[HANK] = {"m_iTeam": "2"}

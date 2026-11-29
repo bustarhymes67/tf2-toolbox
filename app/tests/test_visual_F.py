@@ -84,7 +84,7 @@ class ButtonsAndPreviews(unittest.TestCase):
             b = buttons(s)
             self.assertEqual({k: v[1] for k, v in b.items()}, {
                 "kick": "Votekick", "mark": "Mark as cheater", "history": "Open on SteamHistory ↗",
-                "mute": "Block their !speak", "say": "Post their summary", "stats": "Post their stats",
+                "mute": "Block player", "say": "Post their summary", "stats": "Post their stats",
                 "friends": "Post their friends here", "ip": "Send fake IP"})
             self.assertEqual(s["panel"]["groups"], ["Act on them", "Post in chat"])
             self.assertEqual(b["mark"][3]["text"], "Only for you; remembered.")

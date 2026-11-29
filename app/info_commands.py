@@ -244,7 +244,7 @@ class InfoCommandsMixin:
         items = [usage for command, (usage, _) in INFO_COMMANDS.items()
                  if command != "help" and cfg["info_commands"].get(command, True)]
         items = (["!who <name>"] if cfg["who_command"] else []) + items
-        items += (["!duel <name>"] if self.ai_on else []) + (["!speak <language> <text>"] if cfg["translate_command"] else [])
+        items += (["!duel <name>"] if cfg["duels_on"] else []) + (["!speak <language> <text>"] if cfg["translate_command"] else [])
         line = fit_list("[HELP] ", items, sep=" | ", empty="no commands are on")
         if line.endswith("more"):  # too many for one message: just the names, most take a name after them
             line = fit_list("[HELP] ", [item.split(" ")[0] for item in items], sep=" ") + " (most take a name)"
