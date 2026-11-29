@@ -188,15 +188,15 @@ The Players page and the mini HUD show things like enemy health, class, kills an
 That can look like a cheat, so here is exactly where each value comes from. Everything is text
 that TF2 prints itself: the toolbox never reads the game's memory.
 
-| What you see | Where it comes from | How often |
-|---|---|---|
-| Name, Steam ID, ping, time on the server | `status`, the player list any player can type in the console | every 10 s |
-| Team in a matchmaking lobby | `tf_lobby_debug` | every 10 s |
-| Health, team, kills, deaths, alive or dead | `g15_dumpplayer`, TF2's scoreboard data | every 3 s |
-| Class | the kill feed: the weapon of the player's latest kill (a rocket = Soldier) | each kill |
-| Medic down, enemy Spies | class from the kill feed, plus alive or dead from `g15_dumpplayer` | as above |
-| Killstreaks, headshots, crits, weapons | the kill feed in `console.log` | each kill |
-| Country, account age, hours, bans | Steam's public profile data and steamhistory.net, over the internet | once per player |
+| What you see | Where it comes from | How often | What the output looks like (made-up names) |
+|---|---|---|---|
+| Name, Steam ID, ping, time on the server | `status`, the player list any player can type in the console | every 10 s | `#  471 "SandvichLover"  [U:1:12345678]  12:27  91  0 active` |
+| Team in a matchmaking lobby | `tf_lobby_debug` | every 10 s | `Member[0] [U:1:12345678]  team = TF_GC_TEAM_DEFENDERS  type = MATCH_PLAYER` |
+| Health, team, kills, deaths, alive or dead | `g15_dumpplayer`, TF2's scoreboard data | every 3 s | `m_iHealth[2] integer (67)`<br>`m_iTeam[2] integer (2)`<br>`m_iScore[2] integer (1)`<br>`m_bAlive[2] bool (true)` |
+| Class | the kill feed: the weapon of the player's latest kill (a rocket = Soldier) | each kill | `HatCollector killed SandvichLover with tf_projectile_rocket.` |
+| Medic down, enemy Spies | class from the kill feed, plus alive or dead from `g15_dumpplayer` | as above | `UberWaiter killed W+M1 with ubersaw.`<br>`m_bAlive[5] bool (false)` |
+| Killstreaks, headshots, crits, weapons | the kill feed in `console.log` | each kill | `xX_Sniper_Xx killed PootisPow with sniperrifle. (crit)`<br>(a Sniper rifle kill marked crit is a headshot) |
+| Country, account age, hours, bans | Steam's public profile data and steamhistory.net, over the internet | once per player | not from the console: Steam's website answers in JSON, e.g.<br>`"loccountrycode": "DE"`<br>`"NumberOfVACBans": 0` |
 
 ### What the console output looks like
 
@@ -209,8 +209,8 @@ hostname: Valve Matchmaking Server (Frankfurt srcds4020-fra2 #255)
 map     : pl_frontier_final at: 0 x, 0 y, 0 z
 players : 22 humans, 0 bots (32 max)
 # userid name                uniqueid            connected ping loss state
-#    471 "Example Scout"     [U:1:12345678]      12:27       91    0 active
-#    437 "Example Heavy"     [U:1:23456789]      47:21       76    0 active
+#    471 "SandvichLover"     [U:1:12345678]      12:27       91    0 active
+#    437 "PootisPow"     [U:1:23456789]      47:21       76    0 active
 ```
 `[U:1:12345678]` is the player's Steam ID; the toolbox turns it into the long form
 (7656119...) for Steam's website.
@@ -224,8 +224,8 @@ CTFLobbyShared: ID:0001234abcd56789  22 member(s), 0 pending
 
 The kill feed, which TF2 writes to `console.log` for every kill:
 ```
-Example Soldier killed Example Scout with tf_projectile_rocket.
-Example Spy killed Example Heavy with kunai. (crit)
+HatCollector killed SandvichLover with tf_projectile_rocket.
+SpyCrab99 killed PootisPow with kunai. (crit)
 ```
 `tf_projectile_rocket` is a Soldier weapon, so the toolbox shows that player as a Soldier.
 
@@ -240,7 +240,7 @@ Example Spy killed Example Heavy with kunai. (crit)
   is your team's score, and `(playerresource)` is the scoreboard: one value per line, for every
   slot on the server. An excerpt of that last part (made-up names and values):
   ```
-  m_szName[2] string (Example Scout)
+  m_szName[2] string (SandvichLover)
   m_iPing[2] integer (29)
   m_iScore[2] integer (1)
   m_iDeaths[2] integer (8)
@@ -266,7 +266,7 @@ Every line has the same shape: `field[slot] type (value)`.
 
 | Line in the example | What it means for the player in slot 2 |
 |---|---|
-| `m_szName[2] string (Example Scout)` | name: Example Scout |
+| `m_szName[2] string (SandvichLover)` | name: SandvichLover |
 | `m_iPing[2] integer (29)` | ping: 29 ms |
 | `m_iScore[2] integer (1)` | kills: 1 (TF2 calls it score here) |
 | `m_iDeaths[2] integer (8)` | deaths: 8 |
@@ -277,10 +277,10 @@ Every line has the same shape: `field[slot] type (value)`.
 | `m_iAccountID[2] integer (12345678)` | Steam account 12345678, which is Steam ID `[U:1:12345678]` |
 | `m_iUserID[2] integer (471)` | the number in the `userid` column of `status` |
 
-**How the toolbox knows slot 2 is Example Scout:** `m_iAccountID[2]` is 12345678, so slot 2 is
+**How the toolbox knows slot 2 is SandvichLover:** `m_iAccountID[2]` is 12345678, so slot 2 is
 Steam ID `[U:1:12345678]`. In the `status` output above, `[U:1:12345678]` is the line of
-"Example Scout" (and its userid, 471, matches `m_iUserID[2]` too). So slot 2's health, team,
-kills and deaths go to Example Scout's row. The toolbox matches by Steam ID, not by name, because
+"SandvichLover" (and its userid, 471, matches `m_iUserID[2]` too). So slot 2's health, team,
+kills and deaths go to SandvichLover's row. The toolbox matches by Steam ID, not by name, because
 names can be changed or copied (bots copy other players' names).
 
 **What health looks like** for the same player (a Scout, full health 125) at different moments:
