@@ -183,9 +183,8 @@ dropped sharply after the 2024 ban wave [7].
 
 ### Limits
 
-- **False positives happen**, mostly from stolen accounts that were used for cheating and later
-  returned, and from players who are simply very good. A high score means "watch this player",
-  not "guilty".
+- **False positives happen**, since no clue is proof on its own except the ones marked Proven.
+  A high score means "watch this player", not "guilty".
 
 ### Sources
 
