@@ -72,6 +72,68 @@ To use HoovyGPT, open the **Duels** page and click **HoovyGPT + Duels**. It star
 | **Status** page | The connections, whether each function works, and the keys. |
 | **Help** page | Every key and every chat command, with what it does. |
 
+## Where the player data comes from (and why it isn't a cheat)
+
+The Players page and the mini HUD show things like enemy health, class, kills and who is dead.
+That can look like a cheat, so here is exactly where each value comes from. Everything is text
+that TF2 prints itself: the toolbox never reads the game's memory.
+
+| What you see | Where it comes from | How often |
+|---|---|---|
+| Name, Steam ID, ping, time on the server | `status`, the player list any player can type in the console | every 10 s |
+| Team in a matchmaking lobby | `tf_lobby_debug` | every 10 s |
+| Health, team, kills, deaths, alive or dead | `g15_dumpplayer`, TF2's scoreboard data | every 3 s |
+| Class | the kill feed: the weapon of the player's latest kill (a rocket = Soldier) | each kill |
+| Medic down, enemy Spies | class from the kill feed, plus alive or dead from `g15_dumpplayer` | as above |
+| Killstreaks, headshots, crits, weapons | the kill feed in `console.log` | each kill |
+| Country, account age, hours, bans | Steam's public profile data and steamhistory.net, over the internet | once per player |
+
+### How `g15_dumpplayer` works
+
+- It's a console command Valve built into TF2 for the screens on Logitech G15 keyboards. The
+  launch option `-g15` turns it on.
+- Type it in your own console and TF2 prints about 1,500 lines of plain text in four parts:
+  `(localplayer)` and `(localplayerweapon)` are **your own** character and weapon, `(localteam)`
+  is your team's score, and `(playerresource)` is the scoreboard: one value per line, for every
+  slot on the server. An excerpt of that last part (made-up names and values):
+  ```
+  m_szName[2] string (Example Scout)
+  m_iPing[2] integer (29)
+  m_iScore[2] integer (1)
+  m_iDeaths[2] integer (8)
+  m_bConnected[2] bool (true)
+  m_iTeam[2] integer (2)
+  m_bAlive[2] bool (false)
+  m_iHealth[2] integer (1)
+  m_iAccountID[2] integer (12345678)
+  m_iUserID[2] integer (437)
+  ```
+- The number in brackets is the player's slot on the server, the same in every line, and
+  `m_iAccountID` is their Steam account. The toolbox sends the command over RCON every 3 seconds,
+  collects the lines per slot, and turns the account number into the Steam ID that `status` shows
+  next to each name, so every value lands on the right player.
+- The scoreboard part has no positions, no aim and no class for anyone. The only positions in the
+  whole output are your own, in the `(localplayer)` part.
+- The numbers are turned into what you see. Health is shown against the class's full health
+  once the class is known (125 for a Scout, 300 for a Heavy), kills come from `m_iScore`, and
+  "dead" from `m_bAlive`. `m_iHealth` is 0 or close to it for a dead player, so `m_bAlive` decides.
+
+### Why this isn't a cheat
+
+- **TF2 sends this data to every player.** The server includes every player's health, team,
+  score and alive state in the scoreboard data it sends to every client, and TF2 itself prints it
+  when asked. The toolbox only asks, with a command anyone can type.
+- **Nothing hidden.** No positions, no line of sight, no aim, nothing about where anyone is.
+  The data that wallhacks and aimbots need isn't in any of these answers.
+- **Not live.** Health is a snapshot every 3 seconds, not a health bar that follows a fight.
+- **No memory reading, no injected code, no fake input.** Those are what VAC and other
+  anti-cheats look for, and the toolbox does none of them (see "Why it doesn't trigger VAC").
+- **Class comes from the kill feed**, which everyone sees at the top right of the screen. Until
+  a player gets a kill, the toolbox doesn't know their class.
+- The community tools [TF2 Bot Detector](https://github.com/PazerOP/tf2_bot_detector) and
+  [MegaAntiCheat](https://github.com/MegaAntiCheat/client-backend) read the same console
+  output and use RCON the same way.
+
 ## How the cheater score works
 
 The toolbox does not say "cheater" or "not cheater". It gives every player a **probability**,
@@ -285,7 +347,7 @@ Reading a text file that the game writes on its own doesn't touch the game in an
 |---|---|---|
 | `status` | Every 10 seconds | The players on the server: name, Steam ID, time played, ping. Any player can type it. |
 | `tf_lobby_debug` | Every 10 seconds | Which team each player is on in a matchmaking lobby. |
-| `g15_dumpplayer` | Every 3 seconds | The scoreboard: team, class, health, score, deaths, alive or dead. It exists for Logitech G15 keyboard screens and works because of `-g15`. |
+| `g15_dumpplayer` | Every 3 seconds | The scoreboard: name, ping, team, health, score, deaths, alive or dead (no class: that comes from the kill feed). It exists for Logitech G15 keyboard screens and works because of `-g15`. |
 | `say "..."` / `say_team "..."` | Only when a chat feature you turned on posts, or a player uses a chat command (`!who`, `!speak`, ...) | A normal chat message from you. |
 | `ds_enable`, `ds_record`, `ds_stop`, `ds_mark` | Only with the cheat check | TF2's own demo recorder: start, stop, bookmark. |
 | `callvote kick "<id> cheating"` | Only when you click **Votekick** | The same vote as from TF2's own scoreboard menu. |
