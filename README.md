@@ -151,6 +151,31 @@ Example Spy killed Example Heavy with kunai. (crit)
   once the class is known (125 for a Scout, 300 for a Heavy), kills come from `m_iScore`, and
   "dead" from `m_bAlive`. `m_iHealth` is 0 or close to it for a dead player, so `m_bAlive` decides.
 
+### Why `g15_dumpplayer` isn't a cheat
+
+- **It's Valve's own command, in the game's own code.** In Valve's public Source SDK it is
+  defined in [`hud_lcd.cpp`](https://github.com/alliedmodders/hl2sdk/blob/sdk2013/game/client/hud_lcd.cpp)
+  as `CON_COMMAND( g15_dumpplayer, "Spew player data." )`. The only check is for the `-g15`
+  launch option; without it TF2 answers "Must run with -g15 to enable support for the LCD
+  Keyboard".
+- **It isn't a cheat command.** Commands that are only allowed with `sv_cheats 1` are marked as
+  such in the code; this one isn't, so it works on every server, the same as `status`.
+- **It only prints what your game already has.** The same file shows what it does: it prints
+  your own player (`(localplayer)`), your team (`(localteam)`), the game's copy of the scoreboard
+  (`(playerresource)`) and your own weapon (`(localplayerweapon)`). It doesn't ask the server for
+  anything. The scoreboard part is what the server sends every player for the scoreboard.
+- **Why your game knows the enemy's health at all:** the server keeps a scoreboard object with
+  every player's health and sends it to every player, all the time (`player_resource.cpp` in the
+  SDK: `m_iHealth` for every slot, and `FL_EDICT_ALWAYS`, "always send"). TF2 itself uses it to
+  show enemy health: a **Spy** sees an enemy's health when aiming at them, and spectators see
+  everyone's ([`tf_hud_target_id.cpp`](https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/client/tf/tf_hud_target_id.cpp)
+  in Valve's TF2 source). Enemy health is not secret in TF2; the normal HUD just doesn't show it
+  to the other classes.
+- **It only reads.** It prints text and changes nothing in the game.
+- **Other community tools use it too:** [MegaAntiCheat](https://github.com/MegaAntiCheat/client-backend)
+  (`src/io/g15.rs`) and [bd](https://github.com/leighmacdonald/bd) (`g15.go`) read the same
+  command to get the scoreboard.
+
 ### Why this isn't a cheat
 
 - **TF2 sends this data to every player.** The server includes every player's health, team,
